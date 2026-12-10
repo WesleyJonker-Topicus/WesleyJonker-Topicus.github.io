@@ -12,18 +12,20 @@
   /* Layout: één scherm zonder scroll. Verjaardagen: grote kaart voor de eerstvolgende, lijst "daarna", jaarband onderin.
      Vertrokken: inzichten bovenin, staafdiagram van namen per jaar, functies onderin. Een script kiest indeling en lettergrootte (--fs). */
   :root {
-    --bg: #eef1f5;
+    --bg: #eef2f0;
     --surface: #ffffff;
-    --fg: #16202b;
-    --muted: #5b6876;
-    --line: #d9dfe7;
-    --team: #2f4bb3;
-    --team-soft: #e3e9fb;
-    --on-team: #ffffff;
-    --cz: #c27512;
-    --cz-soft: #fbefdc;
-    --on-cz: #ffffff;
-    --focus: #2f4bb3;
+    --fg: #14201c;
+    --muted: #5a6a64;
+    --line: #d6dfdb;
+    --team: #1f7a63;
+    --team-soft: #dcefe8;
+    --cz: #c2700f;
+    --cz-soft: #fbeedb;
+    --hero: #143d34;
+    --on-hero: #eef6f2;
+    --hero-accent: #f2b347;
+    --on-accent: #241703;
+    --focus: #1f7a63;
     --fs: 16px;
     --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
     --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
@@ -32,16 +34,16 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0f151c; --surface: #18212b; --fg: #e8edf2; --muted: #9aa8b6; --line: #2a3542;
-      --team: #8ea4ff; --team-soft: #222e55; --on-team: #0d1430;
-      --cz: #f0a648; --cz-soft: #3d2b12; --on-cz: #2a1a05; --focus: #8ea4ff;
+      --bg: #0e1513; --surface: #17211e; --fg: #e6efeb; --muted: #95a8a1; --line: #26332f;
+      --team: #5fcaa6; --team-soft: #183a31; --cz: #f0a648; --cz-soft: #3d2b12;
+      --hero: #1d4a3f; --on-hero: #eef6f2; --hero-accent: #f5bd5c; --on-accent: #241703; --focus: #5fcaa6;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0f151c; --surface: #18212b; --fg: #e8edf2; --muted: #9aa8b6; --line: #2a3542;
-    --team: #8ea4ff; --team-soft: #222e55; --on-team: #0d1430;
-    --cz: #f0a648; --cz-soft: #3d2b12; --on-cz: #2a1a05; --focus: #8ea4ff;
+    --bg: #0e1513; --surface: #17211e; --fg: #e6efeb; --muted: #95a8a1; --line: #26332f;
+    --team: #5fcaa6; --team-soft: #183a31; --cz: #f0a648; --cz-soft: #3d2b12;
+    --hero: #1d4a3f; --on-hero: #eef6f2; --hero-accent: #f5bd5c; --on-accent: #241703; --focus: #5fcaa6;
     color-scheme: dark;
   }
 
@@ -85,18 +87,36 @@
   .panel[data-lay="wide"][data-kind="b"] { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: 1fr auto; grid-template-areas: "hero after" "year year"; }
   .panel[data-lay="tall"][data-kind="b"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; grid-template-areas: "hero" "after" "year"; }
 
+  /* De kaart is een container: is hij smal, dan schuift de maandkalender onder de naam */
   .hero {
-    container-type: inline-size; min-width: 0;
-    background: var(--team); color: var(--on-team); border-radius: 1rem; padding: 1.2rem 1.4rem;
-    display: grid; grid-template-rows: auto auto auto 1fr auto; gap: .3rem;
+    container-type: inline-size; min-width: 0; display: grid;
+    background: var(--hero); color: var(--on-hero); border-radius: 1rem; padding: 1.2rem 1.4rem;
   }
-  .hero.today { background: var(--cz); color: var(--on-cz); }
-  .hero .eyebrow { color: inherit; opacity: .8; font-size: .75rem; }
-  .hero-name { font-weight: 800; font-size: min(6.5rem, 19cqi); line-height: .95; letter-spacing: -0.03em; margin-top: .3rem; overflow-wrap: anywhere; }
-  .hero-date { font-size: min(1.5rem, 6cqi); font-weight: 500; opacity: .9; }
-  .count { display: flex; align-items: flex-end; gap: .6rem; grid-row: 5; }
-  .count .num { font-family: var(--font-display); font-weight: 800; font-size: min(5rem, 22cqi); line-height: .85; font-variant-numeric: tabular-nums; }
-  .count .unit { font-size: min(1.1rem, 5cqi); line-height: 1.15; opacity: .9; padding-bottom: .2em; }
+  .hero.today { background: var(--hero-accent); color: var(--on-accent); }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; min-width: 0; }
+  .hero-info { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: .3rem; min-width: 0; }
+  .hero .eyebrow { color: inherit; opacity: .75; font-size: .75rem; }
+  .hero-name { font-weight: 800; font-size: min(5.5rem, 15cqi); line-height: .95; letter-spacing: -0.03em; margin-top: .3rem; overflow-wrap: anywhere; }
+  .hero-date { font-size: min(1.4rem, 5.5cqi); font-weight: 500; opacity: .9; }
+  .count { display: flex; align-items: flex-end; gap: .6rem; grid-row: 5; margin-top: .6rem; }
+  .count .num { font-family: var(--font-display); font-weight: 800; font-size: min(4.5rem, 18cqi); line-height: .85; font-variant-numeric: tabular-nums; color: var(--hero-accent); }
+  .hero.today .count .num { color: inherit; }
+  .count .unit { font-size: min(1.05rem, 4.5cqi); line-height: 1.15; opacity: .85; padding-bottom: .2em; }
+  .mcal { display: grid; gap: .4rem; align-content: center; }
+  .mcal h3 { font-family: var(--font-mono); font-weight: 500; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; opacity: .75; }
+  .mcal .days { display: grid; grid-template-columns: repeat(7, 2.1rem); gap: .2rem; }
+  .mcal .days span { height: 2.1rem; display: grid; place-items: center; border-radius: 50%; font-size: .82rem; font-variant-numeric: tabular-nums; }
+  .mcal .days .wd { font-family: var(--font-mono); font-size: .6rem; opacity: .6; height: 1.2rem; }
+  .mcal .days .past { opacity: .35; }
+  .mcal .days .bday { box-shadow: inset 0 0 0 1.5px currentColor; }
+  .mcal .days .now { box-shadow: inset 0 0 0 2px var(--hero-accent); }
+  .mcal .days .hit { background: var(--hero-accent); color: var(--on-accent); font-weight: 700; box-shadow: none; }
+  .hero.today .mcal .days .hit { background: var(--on-accent); color: var(--hero-accent); }
+  .mcal .who { font-size: .72rem; opacity: .8; max-width: 15.5rem; }
+  @container (max-width: 34rem) {
+    .hero-in { grid-template-columns: minmax(0, 1fr); }
+    .mcal { justify-self: start; }
+  }
 
   .after { display: grid; gap: .5rem; align-content: start; min-width: 0; }
   .after h2 { font-size: 1.05rem; }
@@ -269,15 +289,37 @@
 
   const hero = $("hero");
   hero.classList.toggle("today", nextDays === 0);
+  // Maandkalender van de maand waarin de eerstvolgende verjaardag valt
+  const hm = first[0].m, hy = first[0].y;
+  const lead = (new Date(hy, hm - 1, 1).getDay() + 6) % 7;
+  const inMonth = bd.filter(p => p.m === hm);
+  const others = inMonth.filter(p => p.days !== nextDays);
+  let cells = ["ma", "di", "wo", "do", "vr", "za", "zo"].map(w => `<span class="wd">${w}</span>`).join("") + "<span></span>".repeat(lead);
+  for (let d = 1; d <= new Date(hy, hm, 0).getDate(); d++) {
+    const names = inMonth.filter(p => p.d === d).map(p => p.name);
+    const isToday = hy === curY && hm === curM && d === curD;
+    const isPast = hy === curY && hm === curM && d < curD;
+    const cls = [first[0].d === d ? "hit" : names.length ? "bday" : "", isToday ? "now" : "", isPast ? "past" : ""].join(" ");
+    cells += `<span class="${cls}"${names.length ? ` title="${join(names)}"` : isToday ? ` title="Vandaag"` : ""}>${d}</span>`;
+  }
   hero.innerHTML = `
-    <p class="eyebrow">${nextDays === 0 ? "Vandaag jarig" : "Eerstvolgende verjaardag"}</p>
-    <h2 class="hero-name">${join(first.map(p => p.name))}</h2>
-    <p class="hero-date">${longDate(first[0])}</p>
-    <div class="count">${nextDays === 0
-      ? `<span class="num">Hoera!</span>`
-      : nextDays === 1
-        ? `<span class="num">Morgen</span>`
-        : `<span class="num">${nextDays}</span><span class="unit">dagen<br>te gaan</span>`}</div>`;
+    <div class="hero-in">
+      <div class="hero-info">
+        <p class="eyebrow">${nextDays === 0 ? "Vandaag jarig" : "Eerstvolgende verjaardag"}</p>
+        <h2 class="hero-name">${join(first.map(p => p.name))}</h2>
+        <p class="hero-date">${longDate(first[0])}</p>
+        <div class="count">${nextDays === 0
+          ? `<span class="num">Hoera!</span>`
+          : nextDays === 1
+            ? `<span class="num">Morgen</span>`
+            : `<span class="num">${nextDays}</span><span class="unit">dagen<br>te gaan</span>`}</div>
+      </div>
+      <div class="mcal">
+        <h3>${MONTHS[hm - 1]} ${hy}</h3>
+        <div class="days">${cells}</div>
+        <p class="who">${others.length ? `Ook jarig deze maand: ${join(others.map(p => `${p.name} (${p.d})`))}` : `Verder niemand jarig in ${MONTHS[hm - 1]}.`}</p>
+      </div>
+    </div>`;
 
   $("after").innerHTML = upcoming.filter(p => p.days !== nextDays).slice(0, 5).map(p => `
     <div class="nx"><div class="cal"><b>${p.d}</b><span>${SHORT[p.m - 1]}</span></div><div style="min-width:0"><div class="who chk">${p.name}</div><div class="when chk">${when(p.days)}</div></div></div>`).join("");
@@ -478,7 +520,9 @@
   function fit() {
     const panel = $("tab-" + active);
     let best = null;
-    CANDIDATES[active].forEach(cand => {
+    // Op een staand scherm wordt de verjaardagskaart naast de lijst te smal: dan alleen de gestapelde indeling.
+    const portrait = window.innerWidth < window.innerHeight * 0.85;
+    CANDIDATES[active].filter(c => !(portrait && c.lay === "wide")).forEach(cand => {
       const f = largest(panel, cand);
       if (!best || f > best.f + 0.05) best = { cand, f };
     });
